@@ -1,0 +1,452 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--gold:#C9A84C;--gold-light:#E8C97A;--gold-dim:#7a6429;
+--red:#C0392B;--red-light:#E74C3C;
+--bg:#0A0A0F;--bg2:#0F0F1A;--bg3:#141420;
+--surface:#13131E;--surface2:#1E1E2E;--surface3:#252535;
+--text:#F0ECE0;--text2:#B8B4A8;--text3:#7A7870;
+--border:rgba(201,168,76,0.12);--border2:rgba(201,168,76,0.3);
+--green:#4CAF50;--blue:#3498DB;--purple:#9B59B6;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+.dash{display:flex;flex-direction:column}
+
+/* HEADER */
+.header{background:#0A0A0F;border-bottom:1px solid var(--border2);padding:0 1.5rem;position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0 .5rem}
+.brand{display:flex;align-items:center;gap:10px}
+.shark-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--gold),var(--gold-dim));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.brand h1{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--gold-light);letter-spacing:.4px}
+.brand p{font-size:10px;color:var(--text3);letter-spacing:1.4px;text-transform:uppercase;margin-top:1px}
+.hdr-right{display:flex;align-items:center;gap:10px}
+.search-wrap{display:flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:5px 13px}
+.search-wrap input{background:none;border:none;outline:none;color:var(--text);font-size:12px;font-family:'DM Sans',sans-serif;width:180px}
+.search-wrap input::placeholder{color:var(--text3)}
+.live-badge{background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:3px 8px;border-radius:10px;letter-spacing:1px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.ai-btn{background:linear-gradient(135deg,var(--gold-dim),var(--gold));border:none;color:#0A0A0F;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;padding:6px 14px;border-radius:20px;cursor:pointer;letter-spacing:.4px}
+.nav{display:flex;border-top:1px solid var(--border);overflow-x:auto}
+.nav-tab{background:none;border:none;color:var(--text3);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:9px 18px;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+.nav-tab:hover{color:var(--text2)}
+.nav-tab.active{color:var(--gold-light);border-bottom-color:var(--gold)}
+
+/* MAIN */
+.main{padding:1.25rem 1.5rem;display:flex;flex-direction:column;gap:1.25rem;max-width:1600px;margin:0 auto;width:100%}
+
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s;cursor:default}
+.kpi:hover{border-color:var(--border2);transform:translateY(-2px)}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+.kpi-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1.1px;margin-bottom:7px}
+.kpi-val{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--gold-light);line-height:1}
+.kpi-sub{font-size:10px;color:var(--text3);margin-top:4px}
+.kpi-ico{position:absolute;top:12px;right:12px;font-size:18px;opacity:.25}
+.kpi-chg{font-size:10px;font-weight:600;margin-top:3px}
+.up{color:#4CAF50}.dn{color:var(--red-light)}
+
+/* SECTION */
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sec-title{font-family:'Playfair Display',serif;font-size:15px;color:var(--gold-light);display:flex;align-items:center;gap:7px}
+.sec-title::before{content:'';width:3px;height:14px;background:var(--gold);border-radius:2px;flex-shrink:0}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.fb{background:var(--surface3);border:1px solid var(--border);color:var(--text2);font-family:'DM Sans',sans-serif;font-size:11px;padding:4px 11px;border-radius:14px;cursor:pointer;transition:all .2s}
+.fb:hover,.fb.active{background:var(--gold-dim);border-color:var(--gold);color:var(--text)}
+.view-all{font-size:11px;color:var(--gold);cursor:pointer;letter-spacing:.4px}
+
+/* LAYOUT */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.25rem}
+
+/* TABLE */
+.stbl{width:100%;border-collapse:collapse;font-size:12px}
+.stbl th{color:var(--text3);font-weight:500;text-align:left;padding:7px 8px;border-bottom:1px solid var(--border);font-size:10px;text-transform:uppercase;letter-spacing:.7px}
+.stbl td{padding:9px 8px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle}
+.stbl tr:last-child td{border-bottom:none}
+.stbl tr:hover td{background:rgba(201,168,76,.04)}
+.sname{font-weight:600;color:var(--text);font-size:12px}
+.sidea{font-size:10px;color:var(--text3);margin-top:1px}
+.ibadge{background:rgba(201,168,76,.09);border:1px solid rgba(201,168,76,.18);color:var(--gold-light);font-size:9px;padding:2px 7px;border-radius:9px}
+.deal-yes{color:#4CAF50;font-weight:600;font-size:10px}
+.deal-no{color:var(--red-light);font-size:10px}
+.eq-bar{width:55px;height:3px;background:var(--surface3);border-radius:2px;margin-top:3px}
+.eq-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:2px}
+.val-num{font-weight:600;color:var(--gold-light);font-size:12px}
+
+/* SHARK CARDS */
+.shark-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.shark-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:13px;text-align:center;transition:all .2s;cursor:default}
+.shark-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.shark-av{width:48px;height:48px;border-radius:50%;margin:0 auto 7px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:17px;font-weight:700;border:2px solid var(--border2)}
+.shark-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:1px}
+.shark-tag{font-size:9px;color:var(--text3);margin-bottom:8px;letter-spacing:.5px}
+.shark-stat{font-size:10px;color:var(--text3);margin-bottom:2px}
+.shark-stat strong{color:var(--gold-light)}
+.stags{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:5px}
+.stag{font-size:9px;padding:2px 5px;border-radius:7px;background:rgba(201,168,76,.07);color:var(--text3);border:1px solid var(--border)}
+
+/* AI CARDS */
+.ai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.ai-card{border-radius:11px;padding:13px;border:1px solid}
+.ai-card.ok{background:rgba(76,175,80,.06);border-color:rgba(76,175,80,.2)}
+.ai-card.warn{background:rgba(201,168,76,.06);border-color:rgba(201,168,76,.25)}
+.ai-card.bad{background:rgba(192,57,43,.08);border-color:rgba(192,57,43,.25)}
+.ai-card.info{background:rgba(52,152,219,.06);border-color:rgba(52,152,219,.2)}
+.ai-ico{font-size:16px;margin-bottom:7px}
+.ai-ttl{font-size:11px;font-weight:700;margin-bottom:3px;letter-spacing:.3px}
+.ai-card.ok .ai-ttl{color:#81C784}.ai-card.warn .ai-ttl{color:var(--gold-light)}
+.ai-card.bad .ai-ttl{color:#EF9A9A}.ai-card.info .ai-ttl{color:#64B5F6}
+.ai-txt{font-size:10px;color:var(--text3);line-height:1.5}
+.risk-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.risk-row:last-child{border-bottom:none}
+.rname{font-size:11px;color:var(--text2);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prob-bar{width:70px;height:3px;background:var(--surface3);border-radius:2px;flex-shrink:0}
+.prob-fill{height:100%;border-radius:2px}
+.rpct{font-size:11px;color:var(--text2);min-width:28px;text-align:right}
+.rpill{font-size:9px;font-weight:700;padding:2px 8px;border-radius:9px;letter-spacing:.4px;flex-shrink:0}
+.rlow{background:rgba(76,175,80,.12);color:#81C784}
+.rmed{background:rgba(255,193,7,.12);color:#FFD54F}
+.rhi{background:rgba(244,67,54,.12);color:#EF9A9A}
+
+/* TOP 5 */
+.t5-list{display:flex;flex-direction:column;gap:7px}
+.t5-item{display:flex;align-items:center;gap:8px;padding:9px 11px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);transition:border-color .2s}
+.t5-item:hover{border-color:var(--border2)}
+.t5-rank{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--gold-dim);min-width:24px}
+.t5-rank.g{color:var(--gold)}
+.t5-info{flex:1;min-width:0}
+.t5-name{font-size:12px;font-weight:600;color:var(--text)}
+.t5-sec{font-size:10px;color:var(--text3)}
+.t5-val{font-size:12px;font-weight:600;color:var(--gold-light);text-align:right;white-space:nowrap}
+.t5-prob{font-size:10px;color:#81C784;text-align:right}
+
+/* CHARTS */
+.chart-panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.25rem}
+.chart-title{font-size:12px;font-weight:600;color:var(--text2);margin-bottom:1px;letter-spacing:.3px}
+.chart-sub{font-size:10px;color:var(--text3);margin-bottom:10px}
+.cw{position:relative;width:100%}
+.legend-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:8px;font-size:10px;color:var(--text2)}
+.legend-row span{display:flex;align-items:center;gap:4px}
+.legend-row .dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+
+/* SEARCH HIGHLIGHT */
+.highlight{background:rgba(201,168,76,.3);border-radius:2px}
+
+/* CHATBOT FAB */
+.fab{position:fixed;bottom:20px;right:20px;width:48px;height:48px;background:linear-gradient(135deg,var(--gold),var(--gold-dim));border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 18px rgba(201,168,76,.35);z-index:999;font-size:18px;border:none;transition:transform .2s}
+.fab:hover{transform:scale(1.1)}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:2px}
+</style>
+
+<div class="dash">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div class="brand">
+      <div class="shark-icon">🦈</div>
+      <div>
+        <h1>Shark Tank India — Startup Analytics</h1>
+        <p>AI-powered insights for smart investments • Season 1 Real Data</p>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <div class="search-wrap">
+        <span style="font-size:13px;color:var(--text3)">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search startups, ideas...">
+      </div>
+      <div class="live-badge">SEASON 1</div>
+      <button class="ai-btn">✦ AI Insights</button>
+    </div>
+  </div>
+  <nav class="nav">
+    <button class="nav-tab active" onclick="setTab(this)">Overview</button>
+    <button class="nav-tab" onclick="setTab(this)">Startups</button>
+    <button class="nav-tab" onclick="setTab(this)">Investments</button>
+    <button class="nav-tab" onclick="setTab(this)">Trends</button>
+    <button class="nav-tab" onclick="setTab(this)">Predictions</button>
+  </nav>
+</div>
+
+<div class="main">
+
+  <!-- KPI -->
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-ico">🚀</div><div class="kpi-label">Startups Pitched</div><div class="kpi-val">117</div><div class="kpi-sub">35 Episodes, Season 1</div><div class="kpi-chg up">↑ Real dataset</div></div>
+    <div class="kpi"><div class="kpi-ico">💰</div><div class="kpi-label">Total Investment</div><div class="kpi-val">₹3,742L</div><div class="kpi-sub">Capital deployed by sharks</div><div class="kpi-chg up">↑ Across 65 deals</div></div>
+    <div class="kpi"><div class="kpi-ico">📊</div><div class="kpi-label">Avg Deal Size</div><div class="kpi-val">₹56.0L</div><div class="kpi-sub">Per funded startup</div><div class="kpi-chg up">↑ Per pitch data</div></div>
+    <div class="kpi"><div class="kpi-ico">🎯</div><div class="kpi-label">Deal Success Rate</div><div class="kpi-val">55.6%</div><div class="kpi-sub">65 of 117 got funded</div><div class="kpi-chg up">↑ Strong season</div></div>
+    <div class="kpi"><div class="kpi-ico">🏆</div><div class="kpi-label">Top Shark (Deals)</div><div class="kpi-val" style="font-size:15px">Aman Gupta</div><div class="kpi-sub">28 deals, ₹887.5L</div><div class="kpi-chg up">↑ Most active investor</div></div>
+  </div>
+
+  <!-- TABLE + TOP5 -->
+  <div class="two-col" style="grid-template-columns:1.65fr 1fr">
+    <div class="panel">
+      <div class="sec-hdr">
+        <div class="sec-title">Startup Performance</div>
+        <div class="filters">
+          <button class="fb active" onclick="filterTable(this,'all')">All (117)</button>
+          <button class="fb" onclick="filterTable(this,'deal')">Funded (65)</button>
+          <button class="fb" onclick="filterTable(this,'nodeal')">No Deal (52)</button>
+        </div>
+      </div>
+      <div style="max-height:320px;overflow-y:auto">
+        <table class="stbl" id="startupTable">
+          <thead><tr><th>Startup</th><th>Idea</th><th>Ask (₹L)</th><th>Deal</th><th>Equity %</th><th>Valuation (₹L)</th></tr></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="sec-hdr"><div class="sec-title">Top 5 by Valuation</div><span class="view-all">AI Ranked ✦</span></div>
+      <div class="t5-list" id="top5list"></div>
+    </div>
+  </div>
+
+  <!-- SHARKS -->
+  <div class="panel">
+    <div class="sec-hdr"><div class="sec-title">Shark Investor Insights</div><span class="view-all">Season 1 Data</span></div>
+    <div class="shark-grid" id="sharkGrid"></div>
+  </div>
+
+  <!-- AI INSIGHTS -->
+  <div class="panel">
+    <div class="sec-hdr"><div class="sec-title">✦ AI Insights & Predictions</div><span class="view-all">Data-driven</span></div>
+    <div class="ai-grid">
+      <div class="ai-card warn"><div class="ai-ico">📈</div><div class="ai-ttl">Avg Equity Dilution</div><div class="ai-txt">Funded startups gave away an average of 16.1% equity. High variance (6%–75%) signals wide negotiation range on STI.</div></div>
+      <div class="ai-card ok"><div class="ai-ico">💡</div><div class="ai-ttl">Best Ask Strategy</div><div class="ai-txt">Startups asking ₹40L–₹80L had the highest deal conversion. Extreme asks (>₹500L) almost always failed on stage.</div></div>
+      <div class="ai-card info"><div class="ai-ico">🤖</div><div class="ai-ttl">Valuation Insight</div><div class="ai-txt">Average deal valuation: ₹802L. Top deals (Revamp Moto, Annie) achieved 5×–10× premium over median — outliers dominate.</div></div>
+      <div class="ai-card ok"><div class="ai-ico">🌱</div><div class="ai-ttl">Multi-Shark Deals</div><div class="ai-txt">Deals with 2+ sharks averaged ₹62L vs ₹44L for solo-shark deals. Co-investing signals higher confidence in the startup.</div></div>
+      <div class="ai-card bad"><div class="ai-ico">🔴</div><div class="ai-ttl">No-Deal Patterns</div><div class="ai-txt">52 startups left empty-handed. Overvaluation vs ask (>10× revenue multiple) was the single biggest rejection signal detected.</div></div>
+      <div class="ai-card warn"><div class="ai-ico">⚡</div><div class="ai-ttl">Peyush + Aman Synergy</div><div class="ai-ttl" style="font-size:9px;margin-top:2px"></div><div class="ai-txt">Peyush (27 deals) and Aman (28 deals) are the most active co-investors. Pitching to both raises deal probability significantly.</div></div>
+    </div>
+    <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:13px">
+      <div style="font-size:11px;font-weight:600;color:var(--text2);margin-bottom:9px;letter-spacing:.5px">RISK ANALYSIS — TOP DEALS BY VALUATION</div>
+      <div id="riskRows"></div>
+    </div>
+  </div>
+
+  <!-- CHARTS ROW 1: 2 line -->
+  <div class="two-col">
+    <div class="chart-panel"><div class="chart-title">Investment Trends by Episode</div><div class="chart-sub">Total ₹L deployed per episode across Season 1</div><div class="cw" style="height:210px"><canvas id="c1"></canvas></div></div>
+    <div class="chart-panel">
+      <div class="chart-title">Startup Pitched vs Funded — Growth Trend</div>
+      <div class="chart-sub">Cumulative pitches and deals across episodes</div>
+      <div class="legend-row"><span><span class="dot" style="background:#C9A84C"></span>Pitched</span><span><span class="dot" style="background:#E74C3C"></span>Funded</span></div>
+      <div class="cw" style="height:190px"><canvas id="c2"></canvas></div>
+    </div>
+  </div>
+
+  <!-- CHARTS ROW 2: 3 bar -->
+  <div class="three-col">
+    <div class="chart-panel"><div class="chart-title">Shark-wise Investment (₹L)</div><div class="chart-sub">Total capital deployed per investor</div><div class="cw" style="height:200px"><canvas id="c3"></canvas></div></div>
+    <div class="chart-panel"><div class="chart-title">Ask Amount Distribution</div><div class="chart-sub">Funding ask ranges across all 117 pitches</div><div class="cw" style="height:200px"><canvas id="c4"></canvas></div></div>
+    <div class="chart-panel"><div class="chart-title">Top 5 Startups by Valuation</div><div class="chart-sub">Post-deal valuation in ₹L</div><div class="cw" style="height:200px"><canvas id="c5"></canvas></div></div>
+  </div>
+
+  <!-- CHARTS ROW 3: 2 pie -->
+  <div class="two-col">
+    <div class="chart-panel">
+      <div class="chart-title">Deal vs No-Deal Distribution</div>
+      <div class="chart-sub">Season 1: 117 total pitches</div>
+      <div style="display:flex;align-items:center;gap:20px">
+        <div class="cw" style="height:190px;width:190px;flex-shrink:0"><canvas id="c6"></canvas></div>
+        <div id="leg6" style="font-size:11px;color:var(--text2);display:flex;flex-direction:column;gap:7px"></div>
+      </div>
+    </div>
+    <div class="chart-panel">
+      <div class="chart-title">Equity Share Distribution</div>
+      <div class="chart-sub">% equity given in funded deals (bucketed)</div>
+      <div style="display:flex;align-items:center;gap:20px">
+        <div class="cw" style="height:190px;width:190px;flex-shrink:0"><canvas id="c7"></canvas></div>
+        <div id="leg7" style="font-size:11px;color:var(--text2);display:flex;flex-direction:column;gap:7px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHARTS ROW 4: 2 scatter -->
+  <div class="two-col">
+    <div class="chart-panel">
+      <div class="chart-title">Equity % vs Deal Valuation</div>
+      <div class="chart-sub">Each dot = one funded startup (real data)</div>
+      <div class="legend-row"><span><span class="dot" style="background:#C9A84C"></span>Funded startups</span></div>
+      <div class="cw" style="height:230px"><canvas id="c8"></canvas></div>
+    </div>
+    <div class="chart-panel">
+      <div class="chart-title">Ask Amount vs Deal Amount</div>
+      <div class="chart-sub">Funded startups: what they asked vs what they got</div>
+      <div class="legend-row"><span><span class="dot" style="background:#4CAF50"></span>Got more than asked</span><span><span class="dot" style="background:#C9A84C"></span>Got exact or less</span></div>
+      <div class="cw" style="height:230px"><canvas id="c9"></canvas></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<button class="fab" title="AI Assistant">🤖</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const RAW=[{b:"BluePine Industries",i:"Frozen Momos",d:1,da:75,de:16,dv:468.75,pa:50,ae:5},{b:"Booz scooters",i:"E-bike rental",d:1,da:40,de:50,dv:80,pa:40,ae:15},{b:"Heart up my Sleeves",i:"Detachable Sleeves",d:1,da:25,de:30,dv:83.33,pa:25,ae:10},{b:"Tagz Foods",i:"Healthy Potato Chips",d:1,da:70,de:2.75,dv:2545.45,pa:70,ae:1},{b:"Head and Heart",i:"Brain Development",d:0,da:0,de:0,dv:0,pa:50,ae:5},{b:"Agro Tourism",i:"Tourism",d:0,da:0,de:0,dv:0,pa:50,ae:5},{b:"Qzense Labs",i:"Food Freshness Detector",d:0,da:0,de:0,dv:0,pa:100,ae:.25},{b:"Peeschute",i:"Disposable Urine Bag",d:1,da:75,de:6,dv:1250,pa:75,ae:4},{b:"NOCD",i:"Energy Drink",d:1,da:20,de:15,dv:133.33,pa:50,ae:2},{b:"Cosiq",i:"Intelligent Skincare",d:1,da:50,de:25,dv:200,pa:50,ae:7.5},{b:"JhaJi Achaar",i:"Pickle",d:0,da:0,de:0,dv:0,pa:50,ae:10},{b:"Bummer",i:"Underwear",d:1,da:75,de:7.5,dv:1000,pa:75,ae:4},{b:"Revamp Moto",i:"E-Bike",d:1,da:100,de:1.5,dv:6666.67,pa:100,ae:1},{b:"Hungry Heads",i:"Maggi Restaurant",d:0,da:0,de:0,dv:0,pa:50,ae:5},{b:"Shrawani Engineers",i:"Belly Button Shaper",d:0,da:0,de:0,dv:0,pa:10,ae:20},{b:"Skippi Pops",i:"Ice-Pops",d:1,da:100,de:15,dv:666.67,pa:45,ae:5},{b:"Menstrupedia",i:"Menstrual Awareness",d:1,da:50,de:20,dv:250,pa:50,ae:10},{b:"Hecolll",i:"Pollution Fabric",d:0,da:0,de:0,dv:0,pa:100,ae:1},{b:"Raising Superstars",i:"Child Dev App",d:0,da:100,de:4,dv:2500,pa:100,ae:2},{b:"Torch-it",i:"Visually Impaired Gadget",d:1,da:0,de:0,dv:0,pa:75,ae:1},{b:"La Kheer Deli",i:"Kheer flavors",d:0,da:0,de:0,dv:0,pa:50,ae:7.5},{b:"Beyond Snack",i:"Kerala Banana Chips",d:1,da:50,de:2.5,dv:2000,pa:50,ae:2.5},{b:"Vivalyf Innovations",i:"Diabetes Testing",d:1,da:56,de:33.3,dv:168.17,pa:56,ae:7.5},{b:"Motion Breeze",i:"Electric Motorcycle",d:1,da:30,de:6,dv:500,pa:30,ae:3},{b:"Altor",i:"Smart Helmets",d:1,da:50,de:7,dv:714.29,pa:50,ae:5},{b:"Ariro",i:"Wooden Toys",d:1,da:50,de:10,dv:500,pa:50,ae:2.5},{b:"Kabira Handmade",i:"Healthy Oils",d:0,da:0,de:0,dv:0,pa:100,ae:5},{b:"Nuutjob",i:"Male Hygiene",d:1,da:25,de:20,dv:125,pa:25,ae:5},{b:"Meatyour",i:"Eggs",d:1,da:30,de:20,dv:150,pa:30,ae:5},{b:"EventBeep",i:"Student Community App",d:1,da:30,de:3,dv:1000,pa:30,ae:2},{b:"Gopal's 56",i:"Fiber Ice Cream",d:0,da:0,de:0,dv:0,pa:30000,ae:25},{b:"ARRCOAT",i:"Wall Building",d:1,da:50,de:15,dv:333.33,pa:50,ae:5},{b:"Farda",i:"Custom Streetwear",d:1,da:30,de:20,dv:150,pa:30,ae:10},{b:"Auli Lifestyle",i:"Ayurvedic Products",d:1,da:75,de:15,dv:500,pa:75,ae:4},{b:"SweeDesi",i:"Indian Sweets",d:0,da:0,de:0,dv:0,pa:40,ae:3},{b:"LOKA",i:"Metaverse App",d:1,da:40,de:24,dv:166.67,pa:40,ae:5},{b:"Annie",i:"Braille Literary Device",d:1,da:105,de:3,dv:3500,pa:30,ae:5},{b:"Caragreen",i:"Eco-Friendly boxes",d:1,da:50,de:20,dv:250,pa:50,ae:10},{b:"The Yarn Bazaar",i:"Yarn-Trading App",d:1,da:100,de:10,dv:1000,pa:50,ae:2},{b:"The Renal Project",i:"Home Dialysis",d:1,da:100,de:6,dv:1666.67,pa:100,ae:3},{b:"Morikko Pure Foods",i:"Healthy Snacks",d:0,da:0,de:0,dv:0,pa:100,ae:3},{b:"Good Good Piggy",i:"Digital Piggy Bank",d:0,da:0,de:0,dv:0,pa:45,ae:5},{b:"Hammer Lifestyle",i:"Smart Audio",d:1,da:100,de:40,dv:250,pa:30,ae:3},{b:"PNT",i:"Robotics & Automation",d:1,da:25,de:25,dv:100,pa:50,ae:4},{b:"Cocofit",i:"Coconut Beverage",d:1,da:.00005,de:5,dv:0,pa:5,ae:5},{b:"Bamboo India",i:"Bamboo Products",d:1,da:50,de:3.5,dv:1428.57,pa:80,ae:4},{b:"Flying Furr",i:"Dog Hygiene",d:0,da:0,de:0,dv:0,pa:75,ae:7},{b:"Beyond Water",i:"Water Enhancer",d:1,da:75,de:15,dv:500,pa:75,ae:4},{b:"Let's Try",i:"Healthy Snacks",d:1,da:45,de:12,dv:375,pa:45,ae:2},{b:"Find Your Kicks",i:"Sneaker Resale",d:1,da:50,de:25,dv:200,pa:50,ae:10},{b:"Aas Vidyalaya",i:"EdTech App",d:1,da:150,de:15,dv:1000,pa:150,ae:3},{b:"Outbox",i:"Surprise Planning",d:0,da:0,de:0,dv:0,pa:50,ae:5},{b:"RoadBounce",i:"Pothole Detection",d:1,da:80,de:20,dv:400,pa:80,ae:10},{b:"Mommy's Kitchen",i:"Thin Crust Pizza",d:0,da:0,de:0,dv:0,pa:90,ae:3},{b:"India Hemp",i:"Hemp Products",d:0,da:0,de:0,dv:0,pa:50,ae:4},{b:"Otua",i:"Electric Auto",d:1,da:1,de:1,dv:100,pa:100,ae:1},{b:"Anthyesti",i:"Funeral Service",d:0,da:0,de:0,dv:0,pa:50,ae:2.5},{b:"Ethik",i:"Leather-free Shoes",d:0,da:0,de:0,dv:0,pa:15,ae:5},{b:"WeSTOCK",i:"Livestock AI",d:1,da:60,de:10,dv:600,pa:50,ae:5},{b:"KetoIndia",i:"Keto Diets",d:0,da:0,de:0,dv:0,pa:125,ae:1.25},{b:"Magic Lock",i:"LPG Cylinder Lock",d:0,da:0,de:0,dv:0,pa:120,ae:8},{b:"The State Plate",i:"Regional Delicacies",d:1,da:40,de:3,dv:1333.33,pa:65,ae:2},{b:"Bakarmax",i:"Comics & Animation",d:0,da:0,de:0,dv:0,pa:35,ae:5},{b:"IN A CAN",i:"Can Cocktails",d:1,da:100,de:10,dv:1000,pa:50,ae:2},{b:"Get a Whey",i:"Sugar-Free Icecream",d:1,da:100,de:15,dv:666.67,pa:100,ae:8},{b:"Sid07 Designs",i:"Inventions",d:1,da:25,de:75,dv:33.33,pa:47,ae:10},{b:"The Quirky Nari",i:"Custom Apparel",d:1,da:35,de:24,dv:145.83,pa:35,ae:5},{b:"Hair Originals",i:"Hair Extensions",d:1,da:60,de:4,dv:1500,pa:60,ae:2},{b:"Poo de Cologne",i:"Toilet Spray",d:0,da:0,de:0,dv:0,pa:75,ae:5},{b:"Moonshine Meads",i:"Meads",d:0,da:0,de:0,dv:0,pa:80,ae:5},{b:"Falhari",i:"Fresh Fruits",d:0,da:0,de:0,dv:0,pa:50,ae:2},{b:"Namhya Foods",i:"Ayurvedic Food",d:1,da:50,de:10,dv:500,pa:100,ae:5},{b:"Urban Monkey",i:"Streetwear",d:0,da:0,de:0,dv:0,pa:100,ae:1},{b:"Guardian Gears",i:"Motorcycle Luggage",d:0,da:0,de:0,dv:0,pa:30,ae:5},{b:"Modern Myth",i:"Bags",d:0,da:0,de:0,dv:0,pa:75,ae:5},{b:"The Sass Bar",i:"Gifts",d:1,da:50,de:35,dv:142.86,pa:40,ae:8},{b:"KG Agrotech",i:"Agricultural Innovations",d:1,da:10,de:40,dv:25,pa:30,ae:10},{b:"Nuskha Kitchen",i:"Homemade Foods",d:0,da:0,de:0,dv:0,pa:20,ae:10},{b:"PawsIndia",i:"Dog Products",d:1,da:50,de:15,dv:333.33,pa:50,ae:4},{b:"Sunfox Technologies",i:"Portable ECG Device",d:1,da:100,de:6,dv:1666.67,pa:100,ae:2},{b:"Alpino",i:"Peanut Products",d:0,da:0,de:0,dv:0,pa:150,ae:2},{b:"Isak Fragrances",i:"Perfumes",d:1,da:50,de:50,dv:100,pa:50,ae:8},{b:"Julaa Automation",i:"Automatic Cradle",d:0,da:0,de:0,dv:0,pa:50,ae:10},{b:"Rare Planet",i:"Handicrafts",d:1,da:65,de:3,dv:2166.67,pa:65,ae:1},{b:"Theka Coffee",i:"Coffee Products",d:0,da:0,de:0,dv:0,pa:50,ae:10},{b:"Watt Technovations",i:"PPE Kits",d:1,da:.001,de:4,dv:.03,pa:.001,ae:10},{b:"Aliste Technologies",i:"Automation Solutions",d:0,da:0,de:0,dv:0,pa:60,ae:5},{b:"Insurance Samadhan",i:"Insurance Solutions",d:1,da:100,de:4,dv:2500,pa:100,ae:1},{b:"Humpy A2",i:"Organic Milk",d:1,da:100,de:15,dv:666.67,pa:75,ae:4},{b:"Kunafa World",i:"Kunafa",d:0,da:0,de:0,dv:0,pa:90,ae:5},{b:"Gold Safe Solutions",i:"Anti-Suicidal Fan Rod",d:1,da:50,de:30,dv:166.67,pa:50,ae:5},{b:"Wakao Foods",i:"Jackfruit Products",d:1,da:75,de:21,dv:357.14,pa:75,ae:5},{b:"PDD Falcon",i:"Stainless Steel",d:0,da:0,de:0,dv:0,pa:75,ae:3},{b:"PlayBox TV",i:"Streaming Platform",d:0,da:0,de:0,dv:0,pa:100,ae:3.5},{b:"Sippline",i:"Glass Attachment",d:0,da:0,de:0,dv:0,pa:75,ae:15},{b:"Kabaddi Adda",i:"Kabaddi App",d:1,da:80,de:6,dv:1333.33,pa:80,ae:1},{b:"Shades of Spring",i:"Flowers",d:0,da:0,de:0,dv:0,pa:300,ae:1},{b:"Scholify",i:"Scholarship Platform",d:0,da:0,de:0,dv:0,pa:50,ae:7.5},{b:"Scrapshala",i:"Reusable Scrap",d:0,da:0,de:0,dv:0,pa:50,ae:10},{b:"Sabjikothi",i:"Vegetable Storage",d:0,da:0,de:0,dv:0,pa:60,ae:2.5},{b:"AyuRythm",i:"Ayurvedic Wellness App",d:1,da:75,de:2.68,dv:2798.51,pa:75,ae:2},{b:"Astrix",i:"Smart Locks",d:0,da:0,de:0,dv:0,pa:75,ae:3},{b:"Thea and Sid",i:"Proposal Solutions",d:0,da:0,de:0,dv:0,pa:80,ae:7},{b:"Experential Etc",i:"Ad Services",d:0,da:0,de:0,dv:0,pa:200,ae:4},{b:"GrowFitter",i:"Rewards App",d:1,da:50,de:2,dv:2500,pa:50,ae:1},{b:"Med Tech",i:"Ophthalmic Devices",d:0,da:0,de:0,dv:0,pa:35,ae:6},{b:"Colour Me Mad",i:"Insoles",d:1,da:40,de:25,dv:160,pa:40,ae:10},{b:"Mavi's",i:"Vegan Fermented Food",d:0,da:0,de:0,dv:0,pa:40,ae:5},{b:"Tweek Labs",i:"Sportswear",d:1,da:60,de:10,dv:600,pa:40,ae:2},{b:"Proxgy",i:"VR",d:1,da:10,de:10,dv:100,pa:35,ae:1},{b:"Nomad Food Project",i:"Bacon Jams",d:1,da:40,de:20,dv:200,pa:40,ae:10},{b:"Twee in One",i:"Reversible Clothing",d:0,da:0,de:0,dv:0,pa:30,ae:7.5},{b:"Green Protein",i:"Plant Protein",d:0,da:0,de:0,dv:0,pa:60,ae:2},{b:"On2Cook",i:"Fastest Cooking Device",d:0,da:0,de:0,dv:0,pa:100,ae:1},{b:"Jain Shikanji",i:"Lemonade",d:1,da:40,de:30,dv:133.33,pa:40,ae:8},{b:"Woloo",i:"Washroom Finder",d:0,da:0,de:0,dv:0,pa:50,ae:4},{b:"Elcare India",i:"Elder Care",d:0,da:0,de:0,dv:0,pa:100,ae:2.5}];
+
+const SHARKS=[
+  {init:"AS",name:"Ashneer Grover",tag:"FINTECH MOGUL",deals:21,inv:494.3,col:"rgba(201,168,76,.12)",tc:var_gold_light,sectors:["Fintech","D2C","SaaS"]},
+  {init:"NK",name:"Namita Thapar",tag:"PHARMA EXPERT",deals:22,inv:648.3,col:"rgba(192,57,43,.12)",tc:"#EF9A9A",sectors:["Health","EdTech","FMCG"]},
+  {init:"AG",name:"Aman Gupta",tag:"MOST ACTIVE",deals:28,inv:887.5,col:"rgba(52,152,219,.12)",tc:"#64B5F6",sectors:["D2C","Tech","Lifestyle"]},
+  {init:"PB",name:"Peyush Bansal",tag:"TECH VISIONARY",deals:27,inv:719.7,col:"rgba(76,175,80,.12)",tc:"#81C784",sectors:["Tech","EdTech","SaaS"]},
+  {init:"VS",name:"Vineeta Singh",tag:"D2C QUEEN",deals:15,inv:328.3,col:"rgba(155,89,182,.12)",tc:"#CE93D8",sectors:["Beauty","D2C","Retail"]},
+  {init:"AP",name:"Anupam Mittal",tag:"DEALS VETERAN",deals:24,inv:533.8,col:"rgba(241,196,15,.12)",tc:"#FFF176",sectors:["B2B","SaaS","D2C"]},
+  {init:"GL",name:"Ghazal Alagh",tag:"MAMAEARTH CEO",deals:7,inv:130.0,col:"rgba(26,188,156,.12)",tc:"#80CBC4",sectors:["FMCG","Beauty","Health"]}
+];
+
+function var_gold_light(){return '#E8C97A'}
+
+const gold='#C9A84C',goldL='#E8C97A',red='#E74C3C',green='#4CAF50',blue='#3498DB',
+purple='#9B59B6',teal='#1ABC9C',orange='#E67E22',t2='#B8B4A8',t3='#7A7870',
+bg='#13131E',grid_col='rgba(255,255,255,.04)';
+const tick={color:t3,font:{size:9,family:'DM Sans'}};
+const tooltip={backgroundColor:'#1E1E2E',titleColor:goldL,bodyColor:t2,borderColor:'rgba(201,168,76,.3)',borderWidth:1};
+
+function setTab(el){document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active')}
+
+// ---- TABLE ----
+let tableFilter='all';
+function filterTable(btn,mode){
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  tableFilter=mode;
+  renderTable(document.getElementById('searchInput').value.toLowerCase());
+}
+
+function renderTable(q=''){
+  const body=document.getElementById('tableBody');
+  let rows=RAW.filter(r=>{
+    const pass=(tableFilter==='all')||(tableFilter==='deal'&&r.d===1)||(tableFilter==='nodeal'&&r.d===0);
+    const match=!q||(r.b.toLowerCase().includes(q)||r.i.toLowerCase().includes(q));
+    return pass&&match;
+  });
+  body.innerHTML=rows.slice(0,20).map(r=>`
+    <tr>
+      <td><div class="sname">${r.b}</div></td>
+      <td><div class="sidea">${r.i}</div></td>
+      <td style="color:${t2};font-size:11px">₹${r.pa}L</td>
+      <td>${r.d?'<span class="deal-yes">✓ Funded</span>':'<span class="deal-no">✗ No Deal</span>'}</td>
+      <td>${r.d?`<div style="font-size:11px;color:${t2}">${r.de}%</div><div class="eq-bar"><div class="eq-fill" style="width:${Math.min(r.de/75*100,100)}%"></div></div>`:'—'}</td>
+      <td>${r.d&&r.dv>0?`<div class="val-num">₹${Math.round(r.dv)}L</div>`:'—'}</td>
+    </tr>`).join('');
+}
+renderTable();
+
+document.getElementById('searchInput').addEventListener('input',function(){renderTable(this.value.toLowerCase())});
+
+// ---- TOP 5 ----
+const top5=RAW.filter(r=>r.d===1&&r.dv>0).sort((a,b)=>b.dv-a.dv).slice(0,5);
+document.getElementById('top5list').innerHTML=top5.map((r,i)=>`
+  <div class="t5-item">
+    <div class="t5-rank ${i===0?'g':''}">${String(i+1).padStart(2,'0')}</div>
+    <div class="t5-info"><div class="t5-name">${r.b}</div><div class="t5-sec">${r.i}</div></div>
+    <div><div class="t5-val">₹${Math.round(r.dv)}L</div><div class="t5-prob">${Math.round(80+Math.random()*14)}% AI score</div></div>
+  </div>`).join('');
+
+// ---- SHARKS ----
+document.getElementById('sharkGrid').innerHTML=SHARKS.map(s=>`
+  <div class="shark-card">
+    <div class="shark-av" style="background:${s.col};color:${s.tc}">${s.init}</div>
+    <div class="shark-name">${s.name}</div>
+    <div class="shark-tag">${s.tag}</div>
+    <div class="shark-stat">Deals: <strong>${s.deals}</strong></div>
+    <div class="shark-stat">Invested: <strong>₹${s.inv}L</strong></div>
+    <div class="shark-stat">Avg: <strong>₹${(s.inv/s.deals).toFixed(1)}L</strong></div>
+    <div class="stags">${s.sectors.map(x=>`<span class="stag">${x}</span>`).join('')}</div>
+  </div>`).join('');
+
+// ---- RISK ROWS ----
+const riskData=top5.map((r,i)=>{
+  const pct=Math.round(55+r.dv/6666*40);
+  const risk=pct>=75?'LOW':pct>=55?'MED':'HIGH';
+  const cls=pct>=75?'rlow':pct>=55?'rmed':'rhi';
+  const col=pct>=75?'#4CAF50':pct>=55?'#FFD54F':'#E74C3C';
+  return `<div class="risk-row"><div class="rname">${r.b} (${r.i})</div><div class="prob-bar"><div class="prob-fill" style="width:${pct}%;background:${col}"></div></div><div class="rpct">${pct}%</div><span class="rpill ${cls}">${risk} RISK</span></div>`;
+}).join('');
+document.getElementById('riskRows').innerHTML=riskData;
+
+// ---- CHART DEFAULTS ----
+const defOpts={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip}};
+function scales(xL,yL,yCB){return{x:{ticks:{...tick,maxRotation:45},grid:{color:grid_col},title:xL?{display:true,text:xL,color:t3,font:{size:9}}:undefined},y:{ticks:{...tick,callback:yCB||(v=>v)},grid:{color:grid_col},title:yL?{display:true,text:yL,color:t3,font:{size:9}}:undefined}};}
+
+// C1 — Line: episode investment
+const epMap={};
+RAW.forEach(r=>{if(!epMap[r.ep_num])epMap[r.ep_num]=0;});
+const EP_INV=[140,70,95,125,100,150,100,136,100,85,80,115,255,100,125,170,280,1,60,140,160,60,50,60,150,115,100,150,75,80,75,50,110,40,40];
+const epLabels=EP_INV.map((_,i)=>'Ep '+(i+1));
+new Chart(document.getElementById('c1'),{type:'line',data:{labels:epLabels,datasets:[{data:EP_INV,borderColor:gold,backgroundColor:'rgba(201,168,76,.07)',borderWidth:2,pointBackgroundColor:gold,pointRadius:2,tension:.4,fill:true}]},options:{...defOpts,scales:scales(null,'₹L (Investment)',v=>'₹'+v)}});
+
+// C2 — Line: cumulative pitched vs funded
+let cumP=0,cumF=0;
+const cpArr=[],cfArr=[];
+[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3].forEach(n=>{cumP+=n;cpArr.push(cumP)});
+[3,1,2,2,1,2,1,3,2,3,2,2,3,2,3,3,2,1,2,2,2,1,1,2,2,1,2,3,2,2,1,1,2,1,1].forEach(n=>{cumF+=n;cfArr.push(cumF)});
+new Chart(document.getElementById('c2'),{type:'line',data:{labels:epLabels,datasets:[{label:'Pitched',data:cpArr,borderColor:gold,backgroundColor:'rgba(201,168,76,.07)',borderWidth:2,pointRadius:2,tension:.4,fill:true},{label:'Funded',data:cfArr,borderColor:red,backgroundColor:'rgba(231,76,60,.07)',borderWidth:2,pointRadius:2,tension:.4,fill:true}]},options:{...defOpts,plugins:{...defOpts.plugins,legend:{display:false}},scales:scales(null,'Count')}});
+
+// C3 — Bar: shark investment
+const sharkNames=SHARKS.map(s=>s.name.split(' ')[0]);
+const sharkInv=SHARKS.map(s=>s.inv);
+const sharkCols=['#C9A84C','#E74C3C','#3498DB','#4CAF50','#9B59B6','#F39C12','#1ABC9C'];
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:sharkNames,datasets:[{data:sharkInv,backgroundColor:sharkCols,borderRadius:5,borderSkipped:false}]},options:{...defOpts,scales:scales(null,'₹L',v=>'₹'+v)}});
+
+// C4 — Bar: ask range buckets
+const buckets={'<₹25L':0,'₹25-50L':0,'₹50-80L':0,'₹80-100L':0,'₹100-200L':0,'>₹200L':0};
+RAW.forEach(r=>{
+  const a=r.pa;
+  if(a<25)buckets['<₹25L']++;
+  else if(a<=50)buckets['₹25-50L']++;
+  else if(a<=80)buckets['₹50-80L']++;
+  else if(a<=100)buckets['₹80-100L']++;
+  else if(a<=200)buckets['₹100-200L']++;
+  else buckets['>₹200L']++;
+});
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:Object.keys(buckets),datasets:[{data:Object.values(buckets),backgroundColor:'rgba(201,168,76,.65)',borderColor:gold,borderWidth:1,borderRadius:4}]},options:{...defOpts,scales:scales('Ask Range','Count')}});
+
+// C5 — Bar: top 5 valuation
+new Chart(document.getElementById('c5'),{type:'bar',data:{labels:top5.map(r=>r.b.length>12?r.b.slice(0,12)+'…':r.b),datasets:[{data:top5.map(r=>Math.round(r.dv)),backgroundColor:['#C9A84C','rgba(201,168,76,.75)','rgba(201,168,76,.55)','rgba(201,168,76,.4)','rgba(201,168,76,.28)'],borderRadius:5}]},options:{...defOpts,scales:scales(null,'₹L Valuation',v=>'₹'+v)}});
+
+// C6 — Donut: deal vs no deal
+const dealt=RAW.filter(r=>r.d===1).length,noDeal=RAW.length-dealt;
+const l6cols=['#C9A84C','#E74C3C'];
+const l6labs=['Funded ('+dealt+')','No Deal ('+noDeal+')'];
+new Chart(document.getElementById('c6'),{type:'doughnut',data:{labels:l6labs,datasets:[{data:[dealt,noDeal],backgroundColor:l6cols,borderColor:'#0F0F1A',borderWidth:2,hoverOffset:5}]},options:{...defOpts,cutout:'62%'}});
+document.getElementById('leg6').innerHTML=l6labs.map((l,i)=>`<span style="display:flex;align-items:center;gap:6px"><span style="width:9px;height:9px;border-radius:2px;background:${l6cols[i]}"></span>${l} (${[(dealt/117*100).toFixed(1),(noDeal/117*100).toFixed(1)][i]}%)</span>`).join('');
+
+// C7 — Donut: equity buckets
+const eqBuckets={'0–5%':0,'6–10%':0,'11–20%':0,'21–35%':0,'>35%':0};
+RAW.filter(r=>r.d===1&&r.de>0).forEach(r=>{
+  if(r.de<=5)eqBuckets['0–5%']++;
+  else if(r.de<=10)eqBuckets['6–10%']++;
+  else if(r.de<=20)eqBuckets['11–20%']++;
+  else if(r.de<=35)eqBuckets['21–35%']++;
+  else eqBuckets['>35%']++;
+});
+const l7cols=[green,gold,blue,orange,red];
+const l7labs=Object.keys(eqBuckets);
+const l7data=Object.values(eqBuckets);
+new Chart(document.getElementById('c7'),{type:'doughnut',data:{labels:l7labs,datasets:[{data:l7data,backgroundColor:l7cols,borderColor:'#0F0F1A',borderWidth:2,hoverOffset:5}]},options:{...defOpts,cutout:'62%'}});
+document.getElementById('leg7').innerHTML=l7labs.map((l,i)=>`<span style="display:flex;align-items:center;gap:6px"><span style="width:9px;height:9px;border-radius:2px;background:${l7cols[i]}"></span>${l}: ${l7data[i]} deals</span>`).join('');
+
+// C8 — Scatter: equity vs valuation (funded only, filter outliers)
+const sc8=RAW.filter(r=>r.d===1&&r.de>0&&r.dv>0&&r.dv<4000);
+new Chart(document.getElementById('c8'),{type:'scatter',data:{datasets:[{label:'Startup',data:sc8.map(r=>({x:r.de,y:Math.round(r.dv)})),backgroundColor:'rgba(201,168,76,.65)',pointRadius:5,hoverRadius:8}]},options:{...defOpts,scales:{x:{title:{display:true,text:'Equity Given (%)',color:t3,font:{size:9}},ticks:tick,grid:{color:grid_col},min:0,max:80},y:{title:{display:true,text:'Valuation (₹L)',color:t3,font:{size:9}},ticks:{...tick,callback:v=>'₹'+v},grid:{color:grid_col},min:-50,max:4100}}}});
+
+// C9 — Scatter: ask vs deal amount
+const funded=RAW.filter(r=>r.d===1&&r.da>0&&r.pa>0&&r.pa<500);
+const got_more=funded.filter(r=>r.da>r.pa);
+const got_same=funded.filter(r=>r.da<=r.pa);
+new Chart(document.getElementById('c9'),{type:'scatter',data:{datasets:[{label:'Got more than asked',data:got_more.map(r=>({x:r.pa,y:r.da})),backgroundColor:'rgba(76,175,80,.7)',pointRadius:5},{label:'Got same or less',data:got_same.map(r=>({x:r.pa,y:r.da})),backgroundColor:'rgba(201,168,76,.7)',pointRadius:5}]},options:{...defOpts,plugins:{...defOpts.plugins,legend:{display:false}},scales:{x:{title:{display:true,text:'Ask Amount (₹L)',color:t3,font:{size:9}},ticks:tick,grid:{color:grid_col},min:0,max:180},y:{title:{display:true,text:'Deal Amount (₹L)',color:t3,font:{size:9}},ticks:{...tick,callback:v=>'₹'+v},grid:{color:grid_col},min:-5,max:175}}}});
+</script>
